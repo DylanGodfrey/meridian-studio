@@ -690,9 +690,66 @@
     .pricing-grid { grid-template-columns: 1fr; }
     .cta-box { grid-template-columns: 1fr; padding: 3rem 2rem; }
     nav .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
   }
   @media (max-width: 600px) {
     .process-steps-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── HAMBURGER / MOBILE DRAWER ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px;
+    width: 36px; height: 36px;
+    background: none; border: none; cursor: pointer;
+    padding: 4px;
+    z-index: 110;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px; height: 1.5px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  /* X animation */
+  .nav-hamburger.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .nav-drawer {
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(247,247,247,0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-dark);
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    z-index: 100;
+  }
+  .nav-drawer.is-open {
+    max-height: 400px;
+    padding: 1rem 0 1.5rem;
+  }
+  .nav-drawer ul { list-style: none; padding: 0; margin: 0; }
+  .nav-drawer-link {
+    display: block;
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-drawer-link:hover {
+    color: var(--ink);
+    background: var(--cream-mid);
+  }
+
+  .nav-backdrop {
+    position: fixed; inset: 0;
+    z-index: 99;
+    background: transparent;
   }
 
   /* ── CASE STUDY ── */

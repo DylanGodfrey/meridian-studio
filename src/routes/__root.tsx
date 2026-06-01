@@ -77,6 +77,9 @@ const navLinks = [
 ]
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = React.useState(false)
+  const close = () => setMenuOpen(false)
+
   return (
     <html>
       <head>
@@ -85,7 +88,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <nav className="nav">
           <div className="nav-inner">
-            <Link to="/" className="nav-logo">Meridian<span>.</span></Link>
+            <Link to="/" className="nav-logo" onClick={close}>Meridian<span>.</span></Link>
+
+            {/* Desktop links */}
             <ul className="nav-links">
               {navLinks.map(({ href, label }) => (
                 <li key={href}>
@@ -93,8 +98,33 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 </li>
               ))}
             </ul>
+
+            {/* Hamburger button — mobile only */}
+            <button
+              className={`nav-hamburger${menuOpen ? ' is-open' : ''}`}
+              onClick={() => setMenuOpen(o => !o)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+            >
+              <span /><span /><span />
+            </button>
+          </div>
+
+          {/* Mobile drawer */}
+          <div className={`nav-drawer${menuOpen ? ' is-open' : ''}`}>
+            <ul>
+              {navLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <a href={href} className="nav-drawer-link" onClick={close}>{label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
         </nav>
+
+        {/* Backdrop */}
+        {menuOpen && <div className="nav-backdrop" onClick={close} />}
+
         {children}
         <TanStackRouterDevtools position="bottom-right" />
         <Scripts />
